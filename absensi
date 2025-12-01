@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Absensi – SDIT Al Madinah Nogosari</title>
+
+<!-- FONT & STYLE -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #e8f6ec;
+        padding: 20px;
+        color: #1c3d2b;
+    }
+
+    .app-container {
+        max-width: 480px;
+        margin: auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #156f4b;
+    }
+
+    label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #b5d6c5;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    .absen-row {
+        display: grid;
+        grid-template-columns: 40px 1fr 80px;
+        align-items: center;
+        gap: 10px;
+        background: #f2fbf6;
+        padding: 12px;
+        border-radius: 12px;
+        margin-top: 10px;
+        border: 1px solid #cde9d7;
+    }
+
+    button {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: #22a06b;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    table {
+        margin-top: 25px;
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        padding: 8px;
+        border-bottom: 1px solid #dbece2;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    th {
+        background: #d9f3e5;
+        font-weight: 600;
+    }
+
+    .title-section {
+        margin-top: 28px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <h2>Absensi Siswa<br>SDIT Al Madinah Nogosari</h2>
+
+    <!-- FORM INPUT -->
+    <label>Kelas</label>
+    <select id="kelasSelect">
+        <option value="">-- Pilih Kelas --</option>
+        <option value="6A">6A</option>
+        <option value="6B">6B</option>
+        <option value="5A">5A</option>
+    </select>
+
+    <label>Wali Kelas</label>
+    <input type="text" id="waliKelas" placeholder="Otomatis muncul" readonly>
+
+    <script>
+        const daftarWali = {
+            "6A": "Bu Aisyah",
+            "6B": "Pak Budi",
+            "5A": "Bu Rina"
+        };
+
+        document.getElementById("kelasSelect").addEventListener("change", function() {
+            let kelas = this.value;
+            document.getElementById("waliKelas").value = daftarWali[kelas] || "";
+        });
+    </script>
+
+    <!-- ABSENSI -->
+    <div class="absen-row">
+        <img src="https://img.icons8.com/fluency/48/hospital-room.png" width="32">
+        <span>Sakit</span>
+        <input type="number" id="sakit" min="0">
+    </div>
+
+    <div class="absen-row">
+        <img src="https://img.icons8.com/fluency/48/ask-question.png" width="32">
+        <span>Ijin</span>
+        <input type="number" id="ijin" min="0">
+    </div>
+
+    <div class="absen-row">
+        <img src="https://img.icons8.com/fluency/48/error.png" width="32">
+        <span>Alpa</span>
+        <input type="number" id="alpa" min="0">
+    </div>
+
+    <button onclick="simpanAbsensi()">Simpan Absensi</button>
+
+    <div class="title-section">📄 Rekap Absensi</div>
+
+    <table id="tabelData">
+        <thead>
+            <tr>
+                <th>Kelas</th>
+                <th>Wali Kelas</th>
+                <th>Sakit</th>
+                <th>Ijin</th>
+                <th>Alpa</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+    function simpanAbsensi() {
+        let kelas = document.getElementById("kelasSelect").value;
+        let wali = document.getElementById("waliKelas").value;
+        let sakit = document.getElementById("sakit").value || 0;
+        let ijin = document.getElementById("ijin").value || 0;
+        let alpa = document.getElementById("alpa").value || 0;
+
+        if (!kelas) {
+            alert("Silakan pilih kelas terlebih dahulu.");
+            return;
+        }
+
+        let tabel = document.getElementById("tabelData").querySelector("tbody");
+
+        let row = `<tr>
+            <td>${kelas}</td>
+            <td>${wali}</td>
+            <td>${sakit}</td>
+            <td>${ijin}</td>
+            <td>${alpa}</td>
+        </tr>`;
+
+        tabel.innerHTML += row;
+
+        // Reset input angka
+        document.getElementById("sakit").value = "";
+        document.getElementById("ijin").value = "";
+        document.getElementById("alpa").value = "";
+    }
+</script>
+
+</body>
+</html>
